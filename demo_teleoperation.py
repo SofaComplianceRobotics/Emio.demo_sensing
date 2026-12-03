@@ -56,12 +56,11 @@ def createScene(rootnode):
     maxOpening = 70
     distanceData = emio.centerpart.Effector.Distance.DistanceMapping.restLengths
     MyGui.addAccessoryFeature(accessoryLabel="Gripper", 
-                              featureLabel="Opening (mm)", 
+                              featureLabel="Opening", 
                               data=distanceData, 
                               min=minOpening, max=maxOpening)
     MyGui.ProgramWindow.addGripper(data=distanceData, 
                                     minClosingDistance=minOpening, maxClosingDistance=maxOpening)
-    MyGui.IOWindow.Input.addData(label="/Gripper", data=distanceData)
 
     # Components for the connection to the real robot 
     emio.addConnectionComponents()

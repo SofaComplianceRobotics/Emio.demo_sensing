@@ -194,8 +194,8 @@ def createScene(rootnode):
     sensor.addData(name="Force", type="Vec3d", value=[0, 0, 0]) # We use this to store and send the sensed force through ROS2
 
     # GUI
-    MyGui.DashboardWindow.addData(label="Sensor force", data=sensor.Force) # We use this to send the force through ROS2
-    MyGui.DashboardWindow.addData(label="TCP frame", data=emio.effector.getMechanicalState().position) # We use this to send the position effector through ROS2
+    MyGui.IOWindow.addData(label="Sensor/Force", data=sensor.Force) # We use this to send the force through ROS2
+    MyGui.IOWindow.addData(label="TCP/Frame", data=emio.effector.getMechanicalState().position) # We use this to send the position effector through ROS2
     MyGui.MyRobotWindow.Settings.addData(label="Tilted configuration", help="Tilt the robot backward (away from camera)", data=simulation.tilt) # Add a setting to the GUI to choose the configuration of the robot
 
     if dotTracker is not None:

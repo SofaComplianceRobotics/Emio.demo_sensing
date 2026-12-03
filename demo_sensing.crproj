@@ -166,4 +166,4 @@ open = false
 
 
 [Window.Live Control.Dashboard]
-open = true
+open = false
