@@ -13,7 +13,7 @@ from turtlesim.msg import Pose
 class GatewayEmioJoystick(Node):
 
     def __init__(self, 
-                 publishing_topic='/TCPTarget/Frame', 
+                 publishing_topic='/TCPTarget', 
                  subscribed_topic_force='/Sensor/Force', 
                  subscribed_topic_position='/TCP/Frame'):
         

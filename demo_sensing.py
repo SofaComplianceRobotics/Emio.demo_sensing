@@ -145,7 +145,7 @@ def createScene(rootnode):
     if args.connection:
 
         # Motors controller and configuration
-        simulation.addData(name="tilt", type="bool", value=False)
+        simulation.addData(name="tilt", help="Tilt the robot backward (away from camera)", type="bool", value=False)
         # Let's consider two configurations of the robot:
         # 1. The robot is in a upward straight configuration
         config1_angles = [-0.48, 0.48, -0.48, 0.48]
@@ -194,9 +194,9 @@ def createScene(rootnode):
     sensor.addData(name="Force", type="Vec3d", value=[0, 0, 0]) # We use this to store and send the sensed force through ROS2
 
     # GUI
-    MyGui.SimulationState.addData("Sensor", "Force", sensor.Force) # We use this to send the force through ROS2
-    MyGui.SimulationState.addData("TCP", "Frame", emio.effector.getMechanicalState().position) # We use this to send the position effector through ROS2
-    MyGui.MyRobotWindow.addSetting("Configuration", simulation.tilt, 0, 1) # Add a setting ti the GUI to choose the configuration of the robot
+    MyGui.IOWindow.addData(label="Sensor/Force", data=sensor.Force) # We use this to send the force through ROS2
+    MyGui.IOWindow.addData(label="TCP/Frame", data=emio.effector.getMechanicalState().position) # We use this to send the position effector through ROS2
+    MyGui.MyRobotWindow.Settings.addData(label="Tilted configuration", help="Tilt the robot backward (away from camera)", data=simulation.tilt) # Add a setting to the GUI to choose the configuration of the robot
 
     if dotTracker is not None:
         # Feed the effector target with the camera position
