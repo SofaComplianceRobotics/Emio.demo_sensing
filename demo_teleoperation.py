@@ -1,18 +1,8 @@
-import os
-import sys
-
-sys.path.append(os.path.dirname(os.path.realpath(__file__))+"/../../")
-
-import os.path
-import Sofa
-
-
 def createScene(rootnode):
     from emio.utils.header import addHeader, addSolvers
     from emio.parts.gripper import Gripper
     from emio.parts.controllers.assemblycontroller import AssemblyController
     from emio import Emio
-    from emio.parts.controllers.trackercontroller import DotTracker
     import Sofa.ImGui as MyGui
 
     settings, modelling, simulation = addHeader(rootnode, inverse=True)
@@ -54,18 +44,24 @@ def createScene(rootnode):
     # Add inverse components and GUI
     emio.addInverseComponentAndGUI(effectorTarget.getMechanicalState().position.linkpath, barycentric=True)
     emio.effector.EffectorCoord.maxSpeed.value = 20  # mm/s
-    MyGui.MoveWindow.setTCPLimits(-100, 100,
-                                    emio.motors[0].JointActuator.minAngle.value,
-                                    emio.motors[0].JointActuator.maxAngle.value)
-
-    TCP = modelling.addChild("TCP")
-    TCP.addObject("MechanicalObject", template="Rigid3", position=emio.effector.EffectorCoord.barycenter.linkpath)
-    MyGui.setIPController(rootnode.Modelling.Target, TCP, rootnode.ConstraintSolver)
+    MyGui.clearTCPTargets()
+    MyGui.addTCPTarget(label="TCP Target", 
+                        constraint=emio.effector.EffectorCoord, 
+                        min=-100, max=100,
+                        minRotation=emio.motors[0].JointActuator.minAngle.value, 
+                        maxRotation=emio.motors[0].JointActuator.maxAngle.value)
 
     # GUI slider for the gripper opening
-    MyGui.MoveWindow.addAccessory("Gripper's opening (mm)", emio.centerpart.Effector.Distance.DistanceMapping.restLengths, 8, 70)
-    MyGui.ProgramWindow.addGripper(emio.centerpart.Effector.Distance.DistanceMapping.restLengths, 8, 70)
-    MyGui.IOWindow.addSubscribableData("/Gripper", emio.centerpart.Effector.Distance.DistanceMapping.restLengths)
+    minOpening = 8
+    maxOpening = 70
+    distanceData = emio.centerpart.Effector.Distance.DistanceMapping.restLengths
+    MyGui.addAccessoryFeature(accessoryLabel="Gripper", 
+                              featureLabel="Opening (mm)", 
+                              data=distanceData, 
+                              min=minOpening, max=maxOpening)
+    MyGui.ProgramWindow.addGripper(data=distanceData, 
+                                    minClosingDistance=minOpening, maxClosingDistance=maxOpening)
+    MyGui.IOWindow.Input.addData(label="/Gripper", data=distanceData)
 
     # Components for the connection to the real robot 
     emio.addConnectionComponents()

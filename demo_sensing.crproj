@@ -2,6 +2,8 @@
 cameraButtonsCollapsed = false
 orientationGizmoEnabled = true
 dockId = 5
+drivingWindow = 1
+guiData = 0
 
 
 [Window.Live Control.Input/Output]
@@ -10,6 +12,7 @@ open = true
 
 [Window.Input/Output]
 dockId = 3
+guiData = 0
 
 
 [Window.Live Control.Program]
@@ -22,6 +25,7 @@ open = true
 
 [Window.My Robot]
 dockId = 4
+guiData = 0
 
 
 [Window.Live Control.Move]
@@ -66,3 +70,100 @@ dockId = 6
 
 [Workbench]
 type = 4
+
+
+[Window.Dashboard]
+guiData = 0
+dockId = 4
+
+
+[Window.Scene Editor.Input/Output]
+open = false
+
+
+[Window.Simulation Mode.Input/Output]
+open = false
+
+
+[Window.Scene Editor.Program]
+open = false
+
+
+[Window.Simulation Mode.Program]
+open = false
+
+
+[Window.Scene Editor.My Robot]
+open = false
+
+
+[Window.Simulation Mode.My Robot]
+open = true
+
+
+[Window.Scene Editor.Move]
+open = false
+
+
+[Window.Simulation Mode.Move]
+open = false
+
+
+[Window.Scene Editor.Plotting]
+open = false
+
+
+[Window.Simulation Mode.Plotting]
+open = false
+
+
+[Window.Scene Editor.Viewport]
+open = true
+
+
+[Window.Simulation Mode.Viewport]
+open = true
+
+
+[Window.Scene Editor.Scene Graph]
+open = true
+
+
+[Window.Simulation Mode.Scene Graph]
+open = true
+
+
+[Window.Scene Editor.Components]
+open = true
+
+
+[Window.Simulation Mode.Components]
+open = false
+
+
+[Window.Scene Editor.Log]
+open = true
+
+
+[Window.Simulation Mode.Log]
+open = true
+
+
+[Window.Scene Editor.Profiler]
+open = false
+
+
+[Window.Simulation Mode.Profiler]
+open = true
+
+
+[Window.Scene Editor.Dashboard]
+open = false
+
+
+[Window.Simulation Mode.Dashboard]
+open = false
+
+
+[Window.Live Control.Dashboard]
+open = true
