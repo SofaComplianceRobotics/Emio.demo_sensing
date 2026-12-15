@@ -37,18 +37,17 @@ The problem we want to solve is to retrieve the force applied by the user on the
 |:--------------------------------------------------------------------:|
 |**Publishing the force using ROS2, and piloting the turtle sim.**                               |
 
-We can use Emio as a joystick and ROS2 to control a turtle in the [TurtleSim](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Introducing-Turtlesim/Introducing-Turtlesim.html) simulation environment.
+We can use Emio as a joystick and ROS2 to control a turtle in the [TurtleSim](https://docs.ros.org/en/lyrical/Get-Started/Introducing-Turtlesim/Introducing-Turtlesim.html) simulation environment.
 
 1. In a first terminal, run the turtlesim node:
     ```command
-    source /opt/ros/jazzy/setup.sh
+    source /opt/ros/VERSION/setup.sh
     ros2 run turtlesim turtlesim_node
     ```
 
 2. In another terminal, from the demo_sensing directory, run the gateway script:
     ```command
-    source /opt/ros/jazzy/setup.sh
-    pyenv local 3.12
+    source /opt/ros/VERSION/setup.sh
     python gatewayTurtleNode.py
     ```
 
@@ -76,8 +75,7 @@ We can use Emio as a joystick to control a second Emio robot, still using ROS2.
 
 1. In a terminal, from the demo_sensing directory, run the gateway script:
     ```command
-    source /opt/ros/jazzy/setup.sh
-    pyenv local 3.12
+    source /opt/ros/VERSION/setup.sh
     python gatewayTCPTarget.py
     ```
 

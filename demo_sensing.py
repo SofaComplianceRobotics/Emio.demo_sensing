@@ -188,7 +188,7 @@ def createScene(rootnode):
                     direction=[0, 0, 0],
                     applyForce=False, # We only want to apply the force when the assembly is done
                     showForce=True, 
-                    visuScale=2
+                    visuScale=0.02
                     )
     sensor.addObject("RigidMapping", index=0)
     sensor.addData(name="Force", type="Vec3d", value=[0, 0, 0]) # We use this to store and send the sensed force through ROS2

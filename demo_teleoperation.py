@@ -61,6 +61,7 @@ def createScene(rootnode):
                               min=minOpening, max=maxOpening)
     MyGui.ProgramWindow.addGripper(data=distanceData, 
                                     minClosingDistance=minOpening, maxClosingDistance=maxOpening)
+    MyGui.IOWindow.Output.addData(label="TCP/Frame", data=emio.effector.EffectorCoord.barycenter)
 
     # Components for the connection to the real robot 
     emio.addConnectionComponents()
