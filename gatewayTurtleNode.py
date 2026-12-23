@@ -5,7 +5,10 @@ import rclpy
 from rclpy.node import Node
 from std_msgs.msg import Float32MultiArray
 from geometry_msgs.msg import Twist, Vector3
-from turtlesim.msg import Pose
+## Jazzy
+# from turtlesim.msg import Pose
+## Lyrical
+from turtlesim_msgs.msg import Pose
 
 
 
@@ -61,7 +64,7 @@ class GatewayTurtleNode(Node):
         cartesian[2] = cartesian[0] * sin(tetha) + cartesian[2] * cos(tetha)
 
         # we scale the force 
-        scaling_factor = 1e-3 
+        scaling_factor = 1e-5 
 
         # convert the cartesian coordinates to polar coordinates
         polar = [sqrt(cartesian[0]**2 + cartesian[2]**2)*scaling_factor, atan2(cartesian[2], -cartesian[0])]

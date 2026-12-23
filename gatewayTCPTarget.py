@@ -6,14 +6,17 @@ import rclpy
 from rclpy.node import Node
 from std_msgs.msg import Float32MultiArray
 from geometry_msgs.msg import Twist, Vector3
-from turtlesim.msg import Pose
+## Jazzy
+# from turtlesim.msg import Pose
+## Lyrical
+from turtlesim_msgs.msg import Pose
 
 
 
 class GatewayEmioJoystick(Node):
 
     def __init__(self, 
-                 publishing_topic='/TCPTarget/Frame', 
+                 publishing_topic='/TCPTarget', 
                  subscribed_topic_force='/Sensor/Force', 
                  subscribed_topic_position='/TCP/Frame'):
         
@@ -57,10 +60,10 @@ class GatewayEmioJoystick(Node):
         
         # Don't apply small forces
         for i in range(3):
-            if -1000.0 < force_msg[i] < 1000.0:
+            if -1e5 < force_msg[i] < 1e5:
                 force_msg[i] = 0.0
             else:
-                force_msg[i] = force_msg[i] * 5e-3  # Scale down the force
+                force_msg[i] = force_msg[i] * 5e-5  # Scale down the force
         if force_msg[0] == 0.0 and force_msg[1] == 0.0 and force_msg[2] == 0.0:
             return
 
